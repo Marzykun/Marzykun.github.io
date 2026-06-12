@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Kumar Nath — Developer</title>
+<meta name="description" content="Aditya Kumar Nath — developer building things with Flutter, Python, C++ and the web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --max-w: 1080px;
+  }
+  [data-theme="dark"] {
+    --bg: #0a0a0b;
+    --bg-soft: #111113;
+    --bg-card: #141416;
+    --text: #ededee;
+    --text-dim: #9b9ba1;
+    --text-faint: #5e5e66;
+    --line: rgba(255,255,255,0.08);
+    --accent: #c9b896;
+    --accent-soft: rgba(201,184,150,0.12);
+    --shadow: 0 24px 60px -24px rgba(0,0,0,0.7);
+    --glow: radial-gradient(ellipse 60% 50% at 50% -10%, rgba(201,184,150,0.07), transparent);
+  }
+  [data-theme="light"] {
+    --bg: #faf9f7;
+    --bg-soft: #f2f0ec;
+    --bg-card: #ffffff;
+    --text: #1a1a1c;
+    --text-dim: #5c5c63;
+    --text-faint: #a3a3aa;
+    --line: rgba(0,0,0,0.08);
+    --accent: #8a7448;
+    --accent-soft: rgba(138,116,72,0.1);
+    --shadow: 0 24px 60px -28px rgba(30,25,15,0.18);
+    --glow: radial-gradient(ellipse 60% 50% at 50% -10%, rgba(138,116,72,0.06), transparent);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.5s var(--ease), color 0.5s var(--ease);
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent-soft); color: var(--accent); }
+
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+
+  .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s, background 0.5s var(--ease);
+  }
+  nav.scrolled { border-bottom-color: var(--line); }
+  .nav-inner {
+    max-width: var(--max-w); margin: 0 auto; padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.15rem; text-decoration: none; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--text-dim); text-decoration: none; font-size: 0.86rem; font-weight: 500;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .theme-btn {
+    background: none; border: 1px solid var(--line); border-radius: 50%;
+    width: 34px; height: 34px; cursor: pointer; color: var(--text-dim);
+    display: grid; place-items: center; transition: border-color 0.25s, color 0.25s, transform 0.4s var(--ease);
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); transform: rotate(40deg); }
+  .theme-btn svg { width: 15px; height: 15px; }
+  [data-theme="dark"] .icon-sun { display: block; }
+  [data-theme="dark"] .icon-moon { display: none; }
+  [data-theme="light"] .icon-sun { display: none; }
+  [data-theme="light"] .icon-moon { display: block; }
+
+  /* ---------- hero ---------- */
+  header {
+    min-height: 100svh; display: flex; align-items: center; position: relative;
+    background-image: var(--glow);
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+    max-width: 14ch;
+  }
+  .hero .kicker {
+    color: var(--accent); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; margin-bottom: 22px; display: flex; align-items: center; gap: 12px;
+  }
+  .hero .kicker::before { content: ''; width: 36px; height: 1px; background: var(--accent); display: inline-block; }
+  .hero p.sub {
+    color: var(--text-dim); max-width: 52ch; margin-top: 26px; font-size: 1.06rem;
+  }
+  .hero-cta { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 100px; font-size: 0.88rem; font-weight: 500;
+    text-decoration: none; transition: transform 0.4s var(--ease), box-shadow 0.4s, background 0.3s, border-color 0.3s;
+  }
+  .btn-primary { background: var(--text); color: var(--bg); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text-dim); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .scroll-hint {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    color: var(--text-faint); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    animation: drift 2.6s ease-in-out infinite;
+  }
+  @keyframes drift { 0%,100% { transform: translate(-50%, 0); opacity: .55; } 50% { transform: translate(-50%, 7px); opacity: 1; } }
+
+  /* hero entrance */
+  .hero > * { opacity: 0; transform: translateY(26px); animation: rise 1s var(--ease) forwards; }
+  .hero > *:nth-child(2) { animation-delay: 0.12s; }
+  .hero > *:nth-child(3) { animation-delay: 0.24s; }
+  .hero > *:nth-child(4) { animation-delay: 0.36s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* ---------- sections ---------- */
+  section { padding: 110px 0; }
+  .sec-head { margin-bottom: 56px; }
+  .sec-head .num {
+    color: var(--accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; display: block; margin-bottom: 12px;
+  }
+  .sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal[data-d="1"] { transition-delay: 0.08s; }
+  .reveal[data-d="2"] { transition-delay: 0.16s; }
+  .reveal[data-d="3"] { transition-delay: 0.24s; }
+
+  /* ---------- about ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start; }
+  .about-grid p { color: var(--text-dim); margin-bottom: 18px; font-size: 1.02rem; }
+  .about-grid p strong { color: var(--text); font-weight: 500; }
+  .facts { border-left: 1px solid var(--line); padding-left: 32px; display: flex; flex-direction: column; gap: 22px; }
+  .fact .k { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 3px; }
+  .fact .v { font-size: 0.98rem; }
+
+  /* ---------- skills ---------- */
+  #skills { background: var(--bg-soft); transition: background 0.5s var(--ease); }
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .skill-card {
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 28px 26px; transition: transform 0.5s var(--ease), border-color 0.3s, box-shadow 0.5s;
+  }
+  .skill-card:hover { transform: translateY(-5px); border-color: var(--accent-soft); box-shadow: var(--shadow); }
+  .skill-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .skill-card .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .tag {
+    font-size: 0.76rem; padding: 4px 11px; border-radius: 100px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 500;
+  }
+  .skill-card p { color: var(--text-dim); font-size: 0.88rem; }
+
+  /* ---------- projects ---------- */
+  .proj-list { display: flex; flex-direction: column; }
+  .proj {
+    display: grid; grid-template-columns: 70px 1fr auto; gap: 28px; align-items: baseline;
+    padding: 34px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
+    transition: padding 0.45s var(--ease), background 0.3s;
+    position: relative;
+  }
+  .proj:first-child { border-top: 1px solid var(--line); }
+  .proj:hover { padding-left: 22px; }
+  .proj .idx { font-family: 'Fraunces', serif; color: var(--text-faint); font-size: 0.95rem; transition: color 0.3s; }
+  .proj:hover .idx { color: var(--accent); }
+  .proj h3 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); transition: color 0.3s; }
+  .proj:hover h3 { color: var(--accent); }
+  .proj p { color: var(--text-dim); font-size: 0.92rem; margin-top: 6px; max-width: 58ch; }
+  .proj .meta { color: var(--text-faint); font-size: 0.8rem; letter-spacing: 0.04em; white-space: nowrap; }
+  .proj .arrow {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%) translateX(-8px);
+    opacity: 0; transition: opacity 0.3s, transform 0.45s var(--ease); color: var(--accent);
+  }
+  .proj:hover .arrow { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+  /* ---------- demo video ---------- */
+  #demo { background: var(--bg-soft); transition: background 0.5s var(--ease); }
+  .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .video-grid { grid-template-columns: 1fr; } }
+  .video-shell {
+    border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
+    background: var(--bg-card); box-shadow: var(--shadow); aspect-ratio: 16/9;
+    display: grid; place-items: center; position: relative;
+  }
+  .video-label { color: var(--text-faint); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 14px; text-align: center; }
+  .video-shell video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-placeholder { text-align: center; padding: 40px; }
+  .video-placeholder .ring {
+    width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--accent);
+    display: grid; place-items: center; margin: 0 auto 18px; color: var(--accent);
+  }
+  .video-placeholder p { color: var(--text-dim); font-size: 0.92rem; max-width: 40ch; margin: 0 auto; }
+  .video-placeholder code { color: var(--accent); font-size: 0.85em; }
+
+  /* ---------- github repos ---------- */
+  .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .repo-card {
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 10px;
+    transition: transform 0.5s var(--ease), border-color 0.3s, box-shadow 0.5s;
+  }
+  .repo-card:hover { transform: translateY(-5px); border-color: var(--accent-soft); box-shadow: var(--shadow); }
+  .repo-card .name { font-weight: 600; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+  .repo-card .name svg { width: 15px; height: 15px; color: var(--text-faint); flex-shrink: 0; }
+  .repo-card .desc { color: var(--text-dim); font-size: 0.85rem; flex: 1; }
+  .repo-card .foot { display: flex; align-items: center; gap: 14px; font-size: 0.78rem; color: var(--text-faint); }
+  .lang-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: -1px; }
+  .gh-link { text-align: center; margin-top: 44px; }
+
+  /* ---------- footer ---------- */
+  footer { padding: 110px 0 50px; text-align: center; border-top: 1px solid var(--line); }
+  footer h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 18px; }
+  footer .sub { color: var(--text-dim); max-width: 44ch; margin: 0 auto 36px; }
+  .foot-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 64px; flex-wrap: wrap; }
+  .foot-links a { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.25s; }
+  .foot-links a:hover { color: var(--accent); }
+  .credit { color: var(--text-faint); font-size: 0.78rem; }
+
+  @media (max-width: 760px) {
+    .nav-links a:not(:last-child) { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .facts { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 32px; }
+    .proj { grid-template-columns: 1fr; gap: 8px; }
+    .proj .idx { display: none; }
+    section { padding: 80px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#">aditya<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#github">GitHub</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div class="kicker">Aditya Kumar Nath · Chennai, India</div>
+    <h1>Building software, one project at a time.</h1>
+    <p class="sub">I'm a developer who likes shipping things — mobile apps with Flutter, backends in Python, systems work in C++, and the occasional web experiment. Here's what I've been up to.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="https://github.com/Marzykun" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">01 — About</span>
+      <h2>A little about me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal" data-d="1">
+        <p>Hi, I'm <strong>Aditya</strong>. I enjoy taking ideas from a rough sketch to something real — whether that's a <strong>garage management app</strong>, a <strong>document analyser</strong>, or a <strong>ride-sharing system</strong> built from scratch in C++.</p>
+        <p>I learn best by building. Most of my projects start as a "what if" and end up teaching me something new about architecture, performance, or just how to keep code readable six weeks later.</p>
+        <p>Right now I'm focused on <strong>Flutter for mobile</strong> and <strong>Python for backends and tooling</strong>, with a soft spot for low-level problem solving in C++.</p>
+      </div>
+      <div class="facts reveal" data-d="2">
+        <div class="fact"><div class="k">Based in</div><div class="v">Chennai, India</div></div>
+        <div class="fact"><div class="k">Focus</div><div class="v">Mobile · Backend · Systems</div></div>
+        <div class="fact"><div class="k">Public repos</div><div class="v" id="repoCount">17</div></div>
+        <div class="fact"><div class="k">Currently building</div><div class="v">Garage Manager</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">02 — Skills</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal" data-d="1">
+        <h3>Mobile</h3>
+        <p>Cross-platform apps with clean state management and native feel.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+      </div>
+      <div class="skill-card reveal" data-d="2">
+        <h3>Backend &amp; Scripting</h3>
+        <p>APIs, automation, data processing and document tooling.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">REST APIs</span></div>
+      </div>
+      <div class="skill-card reveal" data-d="3">
+        <h3>Systems</h3>
+        <p>Data structures, algorithms and performance-minded design.</p>
+        <div class="tags"><span class="tag">C++</span><span class="tag">DSA</span></div>
+      </div>
+      <div class="skill-card reveal" data-d="1">
+        <h3>Web</h3>
+        <p>Interactive front-ends and small full-stack projects.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+      <div class="skill-card reveal" data-d="2">
+        <h3>Tools</h3>
+        <p>Everyday workflow and collaboration.</p>
+        <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">03 — Selected Projects</span>
+      <h2>Things I've built</h2>
+    </div>
+    <div class="proj-list">
+      <a class="proj reveal" href="https://github.com/Marzykun/garage_manager" target="_blank" rel="noopener">
+        <span class="idx">01</span>
+        <div><h3>Garage Manager</h3><p>A Flutter app for managing garage operations — vehicles, jobs and records in one place.</p></div>
+        <span class="meta">Flutter · 2026</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/Marzykun/doc_analyser" target="_blank" rel="noopener">
+        <span class="idx">02</span>
+        <div><h3>Doc Analyser</h3><p>Python tooling that parses and analyses documents to pull out the useful parts.</p></div>
+        <span class="meta">Python · 2026</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/Marzykun/Nutri_App" target="_blank" rel="noopener">
+        <span class="idx">03</span>
+        <div><h3>Nutri App</h3><p>A nutrition tracking app built with Flutter to keep eating habits honest.</p></div>
+        <span class="meta">Flutter · 2026</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/Marzykun/ride-sharing" target="_blank" rel="noopener">
+        <span class="idx">04</span>
+        <div><h3>Ride Sharing System</h3><p>A ride-sharing engine written in C++ — matching, routing and ride lifecycle from first principles.</p></div>
+        <span class="meta">C++ · 2026</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/Marzykun/smart-queue-backend" target="_blank" rel="noopener">
+        <span class="idx">05</span>
+        <div><h3>Smart Queue Backend</h3><p>Backend service for smart queue management — handling tokens, waits and flow.</p></div>
+        <span class="meta">Python · 2026</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/Marzykun/fitness_tracker" target="_blank" rel="noopener">
+        <span class="idx">06</span>
+        <div><h3>Fitness Tracker</h3><p>A C++ fitness tracking project — workouts, progress and stats without the bloat.</p></div>
+        <span class="meta">C++ · 2026</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">04 — Demo</span>
+      <h2>See it in action</h2>
+    </div>
+    <div class="video-grid">
+      <div class="reveal" data-d="1">
+        <div class="video-shell">
+          <video controls preload="metadata" src="videos/demo1.mp4"></video>
+        </div>
+        <div class="video-label">Demo 01</div>
+      </div>
+      <div class="reveal" data-d="2">
+        <div class="video-shell">
+          <video controls preload="metadata" src="videos/demo2.mp4"></video>
+        </div>
+        <div class="video-label">Demo 02</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="github">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">05 — GitHub</span>
+      <h2>Open source &amp; experiments</h2>
+    </div>
+    <div class="repo-grid" id="repoGrid"></div>
+    <div class="gh-link reveal">
+      <a class="btn btn-ghost" href="https://github.com/Marzykun?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Let's build something.</h2>
+      <p class="sub">Open to interesting projects, collaborations and conversations.</p>
+      <div class="foot-links">
+        <a href="mailto:itsadi0806@gmail.com">itsadi0806@gmail.com</a>
+        <a href="https://github.com/Marzykun" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="credit">© <span id="year"></span> Aditya Kumar Nath</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- theme ----------
+  const root = document.documentElement;
+  const saved = (() => { try { return localStorage.getItem('theme'); } catch(e) { return null; } })();
+  if (saved) root.dataset.theme = saved;
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch(e) {}
+  });
+
+  // ---------- nav border on scroll ----------
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24), { passive: true });
+
+  // ---------- scroll reveal ----------
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- live GitHub repos ----------
+  const LANG_COLORS = { Dart:'#00B4AB', Python:'#3572A5', 'C++':'#f34b7d', JavaScript:'#f1e05a', HTML:'#e34c26', CSS:'#563d7c', TypeScript:'#3178c6', Java:'#b07219', C:'#555' };
+  const FALLBACK = [
+    { name:'garage_manager', language:'Dart', description:'Garage operations app built with Flutter.' },
+    { name:'doc_analyser', language:'Python', description:'Document parsing and analysis tooling.' },
+    { name:'Nutri_App', language:'Dart', description:'Nutrition tracking app in Flutter.' },
+    { name:'ngo-frontend', language:'JavaScript', description:'Frontend for an NGO platform.' },
+    { name:'ride-sharing', language:'C++', description:'Ride-sharing system in C++.' },
+    { name:'smart-queue-backend', language:'Python', description:'Backend for smart queue management.' },
+    { name:'fitness_tracker', language:'C++', description:'Fitness tracking in C++.' },
+    { name:'media_player', language:'C++', description:'A media player built in C++.' },
+    { name:'expense_track', language:'Dart', description:'Expense tracking app in Flutter.' },
+  ].map(r => ({ ...r, html_url:'https://github.com/Marzykun/' + r.name, stargazers_count:0 }));
+
+  function renderRepos(repos) {
+    const grid = document.getElementById('repoGrid');
+    grid.innerHTML = '';
+    repos.slice(0, 9).forEach((r, i) => {
+      const a = document.createElement('a');
+      a.className = 'repo-card reveal';
+      a.dataset.d = String((i % 3) + 1);
+      a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
+      const dot = LANG_COLORS[r.language] || 'var(--text-faint)';
+      a.innerHTML =
+        '<span class="name"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>'
+        + escapeHtml(r.name) + '</span>'
+        + '<span class="desc">' + escapeHtml(r.description || 'No description yet.') + '</span>'
+        + '<span class="foot">' + (r.language ? '<span><span class="lang-dot" style="background:' + dot + '"></span>' + escapeHtml(r.language) + '</span>' : '')
+        + (r.stargazers_count ? '<span>★ ' + r.stargazers_count + '</span>' : '') + '</span>';
+      grid.appendChild(a);
+      io.observe(a);
+    });
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  fetch('https://api.github.com/users/Marzykun/repos?sort=updated&per_page=12')
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(repos => renderRepos(repos.filter(r => !r.fork)))
+    .catch(() => renderRepos(FALLBACK));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
